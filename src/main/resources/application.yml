@@ -1,0 +1,37 @@
+# LangChain4j Demo Application Configuration
+
+# OpenAI Compatible API Configuration
+# 支持 OpenAI、Azure OpenAI 或任何 OpenAI 兼容的 API（如本地部署的千问）
+openai:
+  # API 基础地址（可选，不设置则使用 OpenAI 官方地址）
+  api-base: ${OPENAI_API_BASE:http://192.168.20.67:3000/v1}
+  # API Key
+  api-key: ${OPENAI_API_KEY:sk-JmkUHwNVXkX6VxuXC819A7De47F24d8a87FaC93e0f03F1A0}
+  model:
+    # 模型名称（OpenAI: gpt-3.5-turbo/gpt-4, 千问: Qwen-32B 等）
+    name: ${OPENAI_MODEL_NAME:Qwen-32B}
+    temperature: 0.7
+    max-tokens: 1000
+
+# Embedding API Configuration (单独配置，可使用不同的服务)
+# 使用 SiliconFlow 的 BGE-M3 模型
+embedding:
+  api-base: ${EMBEDDING_API_BASE:https://api.siliconflow.cn/v1}
+  api-key: ${EMBEDDING_API_KEY:sk-hbosbxnyalzntoorrqrbjsohpqakykysjxfebkfdupcyjizi}
+  model:
+    name: ${EMBEDDING_MODEL_NAME:BAAI/bge-m3}
+
+# Logging Configuration
+logging:
+  level:
+    dev.langchain4j: DEBUG
+    com.example: DEBUG
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+# Application Configuration
+demo:
+  data-directory: ./data
+  max-file-size: 10MB
+
+

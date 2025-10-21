@@ -1,0 +1,25 @@
+# 项目排除路径
+/target/
+/.idea/
+/.vscode/
+
+# 日志文件
+/logs/
+*.log
+
+# 前端构建产物
+/frontend/node_modules/
+/frontend/.next/
+/frontend/out/
+/frontend/build/
+/frontend/.turbo/
+
+# 临时文件
+*.tmp
+*.bak
+*.swp
+*~
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
